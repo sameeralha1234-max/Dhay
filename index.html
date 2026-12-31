@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيد ميلاد سعيد يا ضي الحازمي 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg1: #fff1f5;
+      --bg2: #fce7f3;
+      --bg3: #fef3c7;
+      --primary: #db2777;
+      --primary-light: #f472b6;
+      --gold: #d97706;
+      --text: #4a044e;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .settings-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #fbcfe8;
+      border-radius: 50%;
+      width: 46px;
+      height: 46px;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+    .settings-btn:hover { transform: scale(1.1) rotate(20deg); }
+
+    .stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+      animation: fadeIn 0.8s ease;
+    }
+    .stage.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+    .subtitle {
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+      opacity: 0.85;
+    }
+
+    /* Cake */
+    .cake-container {
+      position: relative;
+      width: 240px;
+      height: 210px;
+      margin: 20px auto 30px;
+      cursor: pointer;
+    }
+    .plate {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+      height: 16px;
+      background: #e5e7eb;
+      border-radius: 50%;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    .cake-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 75px;
+      background: #f9a8d4;
+      border-radius: 14px 14px 8px 8px;
+      box-shadow: inset 0 -10px 0 #f472b6;
+    }
+    .cake-top {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 145px;
+      height: 60px;
+      background: #fde68a;
+      border-radius: 12px 12px 6px 6px;
+      box-shadow: inset 0 -8px 0 #fcd34d;
+    }
+    .icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      background: #ffffff;
+      border-radius: 12px 12px 10px 10px;
+    }
+    .candles {
+      position: absolute;
+      bottom: 138px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 22px;
+    }
+    .candle {
+      width: 12px;
+      height: 40px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ec4899 5px, #ec4899 10px);
+      border-radius: 4px;
+      position: relative;
+    }
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 22px;
+      background: radial-gradient(circle at 50% 80%, #fff 10%, #fbbf24 50%, #ef4444 90%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 12px #fbbf24;
+      animation: flicker 0.15s infinite alternate;
+      transition: opacity 0.4s;
+    }
+    .flame.out { opacity: 0; }
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      to { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(219, 39, 119, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(219, 39, 119, 0.4); }
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid #fbcfe8;
+      box-shadow: none;
+    }
+
+    /* Envelope */
+    .envelope {
+      width: 240px;
+      height: 160px;
+      background: #fbcfe8;
+      border-radius: 12px;
+      position: relative;
+      margin: 25px auto 30px;
+      cursor: pointer;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s;
+    }
+    .envelope:hover { transform: scale(1.05); }
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 120px solid transparent;
+      border-right: 120px solid transparent;
+      border-top: 90px solid #f472b6;
+      border-radius: 12px 12px 0 0;
+    }
+    .heart-seal {
+      position: relative;
+      z-index: 2;
+      font-size: 38px;
+      margin-top: 15px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* Letter Card */
+    .letter-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: 0 15px 35px rgba(219, 39, 119, 0.12);
+      border: 2px solid #fce7f3;
+      width: 100%;
+    }
+    .letter-text {
+      font-size: 1.12rem;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      margin: 18px 0;
+      color: #374151;
+    }
+    .photo-frame {
+      margin: 20px auto;
+      max-width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 4px solid #fce7f3;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      display: none;
+    }
+    .photo-frame img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal h2 { margin-top: 0; color: var(--primary); font-size: 1.4rem; }
+    .field { margin-bottom: 14px; text-align: right; }
+    .field label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.95rem; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <button class="settings-btn" onclick="openSettings()" title="تعديل التهنئة">⚙️</button>
+
+  <!-- Stage 1: Cake -->
+  <div id="stage-cake" class="stage active">
+    <h1 id="display-title">عيد ميلاد سعيد يا ضي الحازمي 🎉</h1>
+    <p class="subtitle">اضغطي على الشموع أو الزر لإطفائها وتمنّي أمنية ✨</p>
+    <div class="cake-container" onclick="blowCandles()">
+      <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+      <div class="cake-top"><div class="icing"></div></div>
+      <div class="cake-bottom"><div class="icing"></div></div>
+      <div class="plate"></div>
+    </div>
+    <button class="btn" onclick="blowCandles()">أطفئي الشموع 🕯️</button>
+  </div>
+
+  <!-- Stage 2: Envelope -->
+  <div id="stage-envelope" class="stage">
+    <h1>وصلتك رسالة خاصة 💌</h1>
+    <p class="subtitle">اضغطي على الظرف لفتحه وقراءة التهنئة</p>
+    <div class="envelope" onclick="openLetter()">
+      <div class="heart-seal">❤️</div>
+    </div>
+    <button class="btn" onclick="openLetter()">افتحي الرسالة</button>
+  </div>
+
+  <!-- Stage 3: Letter -->
+  <div id="stage-letter" class="stage">
+    <div class="letter-card">
+      <h1 id="letter-heading">كل عام وأنتِ بخير يا ضي الحازمي</h1>
+      <div id="display-message" class="letter-text"></div>
+      <div id="photo-container" class="photo-frame">
+        <img id="display-photo" src="" alt="صورة التهنئة" />
+      </div>
+      <div style="margin-top: 22px;">
+        <a id="song-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn">
+          🎵 استمعي للأغنية
+        </a>
+      </div>
+      <div style="margin-top: 14px;">
+        <button class="btn btn-secondary" onclick="location.reload()">إعادة العرض ↺</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-overlay">
+    <div class="modal">
+      <h2>تخصيص صفحة التهنئة</h2>
+      <div class="field">
+        <label>الاسم</label>
+        <input id="input-name" type="text" placeholder="مثال: ضي الحازمي" />
+      </div>
+      <div class="field">
+        <label>نص الرسالة</label>
+        <textarea id="input-message" placeholder="اكتب كلام التهنئة هنا..."></textarea>
+      </div>
+      <div class="field">
+        <label>رابط الأغنية (YouTube أو Spotify أو أي رابط)</label>
+        <input id="input-song" type="url" placeholder="https://..." />
+      </div>
+      <div class="field">
+        <label>رابط صورة مباشرة (موصى به ليبقى الرابط قصيراً)</label>
+        <input id="input-photo-url" type="url" placeholder="https://..." />
+      </div>
+      <div class="field">
+        <label>أو رفع صورة من جهازك</label>
+        <input id="input-photo-file" type="file" accept="image/*" onchange="handleFileUpload(event)" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="saveAndApply()">حفظ وتطبيق</button>
+        <button class="btn btn-secondary" onclick="copyShareLink()">نسخ الرابط 🔗</button>
+        <button class="btn btn-secondary" onclick="closeSettings()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultData = {
+      name: "ضي الحازمي",
+      message: "كل عام وأنتِ بألف خير وصحة وسعادة، أتمنى لكِ سنة جديدة مليئة بالنجاح والفرح وتحقيق كل الأمنيات الجميلة ✨💖",
+      song: "https://www.youtube.com/results?search_query=happy+birthday+song",
+      photo: ""
+    };
+
+    let currentData = { ...defaultData };
+
+    function loadData() {
+      const params = new URLSearchParams(window.location.search);
+      const n = params.get('n');
+      const m = params.get('m');
+      const s = params.get('s');
+      const p = params.get('p');
+
+      if (n || m || s || p) {
+        currentData.name = n || defaultData.name;
+        currentData.message = m || defaultData.message;
+        currentData.song = s || defaultData.song;
+        currentData.photo = p || "";
+      } else {
+        const saved = localStorage.getItem('bday_data');
+        if (saved) currentData = { ...defaultData, ...JSON.parse(saved) };
+      }
+      renderData();
+    }
+
+    function renderData() {
+      document.getElementById('display-title').textContent = `عيد ميلاد سعيد يا ${currentData.name} 🎉`;
+      document.getElementById('letter-heading').textContent = `كل عام وأنتِ بخير يا ${currentData.name} 💖`;
+      document.getElementById('display-message').textContent = currentData.message;
+
+      const songBtn = document.getElementById('song-btn');
+      if (currentData.song) {
+        songBtn.href = currentData.song;
+        songBtn.style.display = 'inline-flex';
+      } else {
+        songBtn.style.display = 'none';
+      }
+
+      const photoContainer = document.getElementById('photo-container');
+      const photoImg = document.getElementById('display-photo');
+      if (currentData.photo) {
+        photoImg.src = currentData.photo;
+        photoContainer.style.display = 'block';
+      } else {
+        photoContainer.style.display = 'none';
+      }
+    }
+
+    function blowCandles() {
+      document.querySelectorAll('.flame').forEach(f => f.classList.add('out'));
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+      }
+      setTimeout(() => {
+        document.getElementById('stage-cake').classList.remove('active');
+        document.getElementById('stage-envelope').classList.add('active');
+      }, 900);
+    }
+
+    function openLetter() {
+      document.getElementById('stage-envelope').classList.remove('active');
+      document.getElementById('stage-letter').classList.add('active');
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 70, spread: 60, origin: { y: 0.5 } });
+      }
+    }
+
+    function openSettings() {
+      document.getElementById('input-name').value = currentData.name;
+      document.getElementById('input-message').value = currentData.message;
+      document.getElementById('input-song').value = currentData.song;
+      document.getElementById('input-photo-url').value = currentData.photo.startsWith('http') ? currentData.photo : '';
+      document.getElementById('settings-modal').classList.add('open');
+    }
+
+    function closeSettings() {
+      document.getElementById('settings-modal').classList.remove('open');
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentData.photo = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAndApply() {
+      currentData.name = document.getElementById('input-name').value.trim() || defaultData.name;
+      currentData.message = document.getElementById('input-message').value.trim() || defaultData.message;
+      currentData.song = document.getElementById('input-song').value.trim();
+      const urlPhoto = document.getElementById('input-photo-url').value.trim();
+      if (urlPhoto) currentData.photo = urlPhoto;
+
+      localStorage.setItem('bday_data', JSON.stringify(currentData));
+      renderData();
+      closeSettings();
+    }
+
+    function copyShareLink() {
+      saveAndApply();
+      const url = new URL(window.location.href.split('?')[0]);
+      url.searchParams.set('n', currentData.name);
+      url.searchParams.set('m', currentData.message);
+      if (currentData.song) url.searchParams.set('s', currentData.song);
+      if (currentData.photo && currentData.photo.startsWith('http')) {
+        url.searchParams.set('p', currentData.photo);
+      }
+      navigator.clipboard.writeText(url.toString()).then(() => {
+        alert('تم نسخ الرابط! (ملاحظة: إذا رفعت صورة من الجهاز، يُفضّل استخدام رابط صورة مباشر لتظهر لدى الطرف الآخر)');
+      });
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
